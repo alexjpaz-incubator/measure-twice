@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f5f99"/>
+  <!-- the blade, pulled out to the right -->
+  <path d="M250 300h196v46H250Z" fill="#fbf7ee"/>
+  <path d="M286 300v22M322 300v30M358 300v22M394 300v30" stroke="#1f2421" stroke-width="10"/>
+  <path d="M446 290h18v70h-18Z" fill="#c9ced3"/>
+  <!-- the case -->
+  <rect x="84" y="140" width="216" height="216" rx="48" fill="#ffc533"/>
+  <circle cx="192" cy="248" r="62" fill="#1f2421"/>
+  <circle cx="192" cy="248" r="22" fill="#ffc533"/>
+</svg>
