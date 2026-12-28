@@ -5,6 +5,8 @@
 // understands "Width=34 in;Height=80 in", and is down when the word "pattern" was said. "silence" is nothing said.
 import worker from '../src/worker.js';
 
+export { Store } from '../src/worker.js';
+
 // The model's failures end when this is asked for, so a retry can work.
 let down = true;
 

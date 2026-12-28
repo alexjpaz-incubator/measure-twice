@@ -11,15 +11,9 @@
     // The Worker runs first for /api/* and /files/* only; everything else is static.
     "run_worker_first": ["/api/*", "/files/*"]
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "measure-twice",
-      // Filled in by scripts/provision.mjs on first deploy.
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
-    }
-  ],
+  // Notes and projects: SQLite inside a Durable Object, see src/store.js.
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   "r2_buckets": [
     { "binding": "FILES", "bucket_name": "measure-twice-files" }
   ],

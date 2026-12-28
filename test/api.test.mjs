@@ -1,7 +1,7 @@
-// End-to-end API test against a local `wrangler dev` (local D1 + R2, no Cloudflare account needed).
+// End-to-end API test against a local `wrangler dev` (local storage, no Cloudflare account needed).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,7 +12,6 @@ const state = mkdtempSync(join(tmpdir(), 'measure-twice-'));
 let dev;
 
 before(async () => {
-  execFileSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'measure-twice', '--local', '--persist-to', state], { stdio: 'ignore' });
   dev = spawn('npx', ['wrangler', 'dev', 'test/worker.js', '--local', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', state], {
     stdio: 'ignore', detached: true,
   });

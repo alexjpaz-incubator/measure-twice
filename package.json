@@ -2,11 +2,11 @@
   "name": "measure-twice",
   "version": "0.1.0",
   "private": true,
-  "description": "House project notes: photograph a tape measure or say your measurements out loud and they become notes, kept by project with your own notes, links and files. A PWA on Cloudflare Workers, D1 and R2.",
+  "description": "House project notes: photograph a tape measure or say your measurements out loud and they become notes, kept by project with your own notes, links and files. A PWA on Cloudflare Workers, Durable Objects and R2.",
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 migrations apply measure-twice --local && wrangler dev --local",
-    "deploy": "node scripts/provision.mjs && wrangler d1 migrations apply measure-twice --remote && wrangler deploy",
+    "dev": "wrangler dev --local",
+    "deploy": "node scripts/provision.mjs && wrangler deploy",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
