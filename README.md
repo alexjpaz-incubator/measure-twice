@@ -28,7 +28,7 @@ The model can misread a tape, most easily the small marks between whole numbers.
 
 ## Stack
 
-Cloudflare Workers, D1 (`measure-twice`), R2 (`measure-twice-files`) and Workers AI. The front end is plain HTML, CSS and JS in `public/`, no build step. The PNG icons are drawn from `public/icons/icon.svg`.
+Cloudflare Workers, R2 (`measure-twice-files`) and Workers AI. Notes and projects are in one SQLite database inside a Durable Object (`src/store.js`), which needs nothing made before the first deploy; its tables are the `MIGRATIONS` there. The front end is plain HTML, CSS and JS in `public/`, no build step. The PNG icons are drawn from `public/icons/icon.svg`.
 
 Uploaded files are served from `/files/`. Only pictures, sound, video and PDF open in the browser; anything else, a web page included, is handed over as a download.
 

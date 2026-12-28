@@ -1,5 +1,8 @@
 import { cleanMeasurements } from '../public/measure.js';
+import { database } from './store.js';
 import { hear, pickOut, readTape } from './vision.js';
+
+export { Store } from './store.js';
 
 const MB = 1024 * 1024;
 const MAX_BYTES = { tape: 10 * MB, voice: 25 * MB, file: 25 * MB };
@@ -12,7 +15,7 @@ const AI_DOWN = "Couldn't read it just now. Try again in a minute.";
 export default {
   async fetch(request, env, ctx) {
     try {
-      return await route(request, env, ctx);
+      return await route(request, { ...env, DB: database(env) }, ctx);
     } catch (err) {
       if (err instanceof HttpError) return json({ error: err.message }, err.status);
       console.error(err);
